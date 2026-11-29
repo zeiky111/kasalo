@@ -541,3 +541,15 @@ if (eventDateInput) {
 console.log('%c🇵🇭 Sarap Filipino Catering Website', 'color: #E63946; font-size: 16px; font-weight: bold;');
 console.log('%cWelcome! This website is fully responsive and mobile-friendly.', 'color: #457B9D; font-size: 12px;');
 console.log('%cLet us know if you have any questions or need to customize your catering menu!', 'color: #2D6A4F; font-size: 12px;');
+
+// ================ CHRISTMAS MENU (until Dec 25) ================
+// Shows elements with class "christmas-only" until the end of Dec 25, 2026 (visitor's local date),
+// then hides them automatically. Add ?christmas to the URL to preview it after that date.
+(function() {
+    const christmasEnd = new Date(2026, 11, 26); // Dec 26, 2026 00:00 local time
+    const inSeason = new Date() < christmasEnd;
+    const preview = new URLSearchParams(window.location.search).has('christmas');
+    if (inSeason || preview) {
+        document.documentElement.classList.add('christmas-season');
+    }
+})();
