@@ -136,17 +136,19 @@ if (contactForm) {
                 }
             });
 
-            if (response.ok) {
-                const data = await response.json();
+            // FormSubmit answers HTTP 200 even when it did not send the email
+            // (e.g. form needs activation), so check its "success" flag too.
+            const data = response.ok ? await response.json().catch(() => null) : null;
+            if (data && String(data.success) === 'true') {
                 if (statusEl) {
                     statusEl.textContent = 'Your inquiry was sent successfully. Thank you!';
                     statusEl.classList.add('success');
                 }
                 contactForm.reset();
             } else {
-                const errorData = await response.json().catch(() => null);
+                const errorData = data || await response.json().catch(() => null);
                 if (statusEl) {
-                    statusEl.textContent = 'There was an issue sending your inquiry. Please try again.';
+                    statusEl.textContent = 'There was an issue sending your inquiry. Please try again or email us at kasalopinoy@gmail.com.';
                     if (errorData && errorData.message) {
                         statusEl.textContent += ' (' + errorData.message + ')';
                     }
