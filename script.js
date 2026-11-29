@@ -157,7 +157,7 @@ if (contactForm) {
             }
         } catch (error) {
             if (statusEl) {
-                statusEl.textContent = 'Network error. Please check your connection and try again.';
+                statusEl.textContent = 'Network error. Please check your connection and try again, or email us at kasalopinoy@gmail.com.';
                 statusEl.classList.add('error');
             }
         }
@@ -200,7 +200,7 @@ function validateForm() {
 
     // Validate Name
     if (!validateName(name)) {
-        showError(name, 'nameError', 'Please enter a valid name (at least 3 characters)');
+        showError(name, 'nameError', 'Please enter your name');
         isValid = false;
     }
 
@@ -258,14 +258,14 @@ function validateField(field) {
         case 'name':
             isValid = validateName(field);
             if (!isValid) {
-                showError(field, 'nameError', 'Please enter a valid name (at least 3 characters)');
+                showError(field, 'nameError', 'Please enter your name');
             }
             break;
         case 'phoneNumber':
         case 'phone':
             isValid = validatePhoneNumber(field);
             if (!isValid) {
-                showError(field, 'phoneError', 'Please enter a valid phone number');
+                showError(field, 'phoneNumberError', 'Please enter a valid phone number');
             }
             break;
         case 'email':
@@ -310,7 +310,8 @@ function validateField(field) {
  */
 function validateFullName(field) {
     const value = field.value.trim();
-    return value.length >= 3 && /^[a-zA-Z\s'-]+$/.test(value);
+    // Any letters (incl. accents like José), spaces, periods (Ma.), apostrophes, hyphens
+    return value.length >= 2 && /^[\p{L}\s.'-]+$/u.test(value);
 }
 
 function validateName(field) {
@@ -354,7 +355,7 @@ function validateEventDate(field) {
         return false;
     }
 
-    const selectedDate = new Date(value);
+    const selectedDate = new Date(value + 'T00:00:00'); // local midnight, not UTC
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
