@@ -2283,3 +2283,37 @@ html:not(.christmas-season) .christmas-only {
     font-size: clamp(11px, 0.9vw, 13px);
     line-height: 1.35;
 }
+
+/* ================ SERVICES: Christmas card swaps back to UberEats after Dec 25 ================ */
+html.christmas-season .after-christmas-only {
+    display: none !important;
+}
+
+/* ================ WEEKLY MENU HEADER ================ */
+.pickup-menu-header p.pickup-hours {
+    margin-top: 10px;
+    font-size: clamp(16px, 1.5vw, 24px);
+    letter-spacing: 4px;
+}
+
+.pickup-order-link {
+    display: inline-block;
+    margin-top: 8px;
+    font-family: "Playfair Display", serif;
+    font-weight: 900;
+    font-size: clamp(24px, 2.2vw, 34px);
+    color: #111;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.pickup-order-link:hover,
+.pickup-order-link:focus-visible {
+    color: #b8860b;
+}
+
+@media (max-width: 760px) {
+    .pickup-menu-header p.pickup-hours {
+        letter-spacing: 2px;
+    }
+}

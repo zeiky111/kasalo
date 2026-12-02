@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=20261129a">
+    <link rel="stylesheet" href="styles.css?v=20261202a">
     <link rel="icon" href="83355588-a15c-4bab-9118-a0e02725d9d1.jpg" type="image/jpeg">
 </head>
 <body>
@@ -40,7 +40,7 @@
                         <li class="has-submenu">
                             <button type="button" class="mobile-nav-link submenu-toggle">Menu ▼</button>
                             <ul class="submenu">
-                                <li><button class="mobile-nav-link" onclick="location.href='#pickup-menu'">Pick Up</button></li>
+                                <li><button class="mobile-nav-link" onclick="location.href='#pickup-menu'">Weekly Menu</button></li>
                                 <li><button class="mobile-nav-link" onclick="location.href='#family-trays'">Kasalo Tray</button></li>
                                 <li><button class="mobile-nav-link" onclick="location.href='#food-party-trays'">Party Tray</button></li>
                                 <li class="christmas-only"><button class="mobile-nav-link" onclick="location.href='#christmas-menu'">Christmas Menu</button></li>
@@ -73,7 +73,7 @@
             <div class="about-shell">
                 <h2>A Message from Kasalo</h2>
                 <div class="about-content">
-                    <img class="about-image" src="6946a406-4cd3-4c37-adbe-76d8990dfc89.jpg" alt="The Kasalo owners at their food stall">
+                    <img class="about-image" src="d24a2c6e-c8a3-47e5-932f-0629ccad84eb.jpg" alt="The Kasalo owners at their food stall">
                     <div class="about-copy">
                         <p class="about-tagline">Gather. Share. Enjoy.</p>
                         <p>At Kasalo, we believe that food is more than just a meal — it's a way of bringing people together. Every meal is prepared with the joy of sharing in mind.</p>
@@ -88,7 +88,18 @@
 
         <section id="quick-links" class="quick-links-section">
             <div class="quick-links-shell" aria-label="Kasalo quick links">
-                <a href="#order-links" class="feature-card feature-card-link">
+                <!-- Shown until Dec 25 (see script.js); the UberEats card below returns after Christmas -->
+                <a href="#christmas-menu" class="feature-card feature-card-link christmas-only">
+                    <div class="feature-image-wrap">
+                        <img src="ccce4143-8f72-4598-a0d5-e4699ce61144.jpg" alt="Kasalo Christmas menu meals">
+                    </div>
+                    <div class="feature-copy">
+                        <h3>Christmas Menu</h3>
+                        <p>Pre-order now for Dec 24th while slots still available! Pick up only from 9 AM - 4 PM</p>
+                    </div>
+                </a>
+
+                <a href="#order-links" class="feature-card feature-card-link after-christmas-only">
                     <div class="feature-image-wrap">
                         <img src="ccce4143-8f72-4598-a0d5-e4699ce61144.jpg" alt="UberEats, DoorDash, and Skip the Dishes meals">
                     </div>
@@ -100,11 +111,12 @@
 
                 <a href="#pickup-menu" class="feature-card feature-card-link">
                     <div class="feature-image-wrap">
-                        <img src="56a9a53c-9ead-4d4b-b1d6-0f5c0fd2aebb.jpg" alt="Pick-up orders food trays">
+                        <img src="56a9a53c-9ead-4d4b-b1d6-0f5c0fd2aebb.jpg" alt="Weekly menu meals">
                     </div>
                     <div class="feature-copy">
-                        <h3>Pick-Up Orders</h3>
-                        <p>Call to order and pick up your meal directly from us to enjoy up to 20% lower fees compared to online delivery services.</p>
+                        <h3>Weekly Menu</h3>
+                        <p>Order directly from our website and skip the extra fees from delivery apps!</p>
+                        <p class="feature-note">Also available on UberEats and DoorDash. Prices may vary.</p>
                     </div>
                 </a>
 
@@ -114,7 +126,7 @@
                     </div>
                     <div class="feature-copy">
                         <h3>Party Trays</h3>
-                        <p>Perfect for gatherings or simple family meals. Contact us to order. We offer both pick-up and direct delivery</p>
+                        <p>Perfect for gatherings and celebrations. Pick up and delivery available!</p>
                         <p class="feature-note">*Delivery fee depends on exact location, minimum order of $200.</p>
                     </div>
                 </a>
@@ -134,9 +146,10 @@
         <section id="pickup-menu" class="pickup-menu-section">
             <div class="pickup-menu-shell">
                 <header class="pickup-menu-header">
-                    <h2>For Pick-Up</h2>
-                    <p>• MENU •</p>
-                    <span>Call to order and pick up your meal directly from us to enjoy up to 20% lower fees compared to online delivery services. Available Tuesday to Friday.</span>
+                    <h2>Weekly Menu</h2>
+                    <p class="pickup-hours">TUESDAY-FRIDAY: 9 AM - 8 PM</p>
+                    <a class="pickup-order-link" href="https://kasalomeals.square.site/" target="_blank" rel="noopener">Order Here!</a>
+                    <span>Order your meal directly from us to enjoy lower fees compared to online delivery services.</span>
                 </header>
 
                 <div class="pickup-menu-grid">
@@ -277,34 +290,34 @@
                             </div>
                             <div class="family-item">
                                 <h4>PALABOK</h4>
-                                <strong>$32.99</strong>
+                                <strong>$35.99</strong>
                             </div>
                             <div class="family-item">
                                 <h4>PANCIT BIHON</h4>
-                                <strong>$32.99</strong>
+                                <strong>$35.99</strong>
                             </div>
                         </div>
 
                         <div class="family-trays-column">
                             <div class="family-item">
                                 <h4>PORK KARE KARE</h4>
-                                <strong>$37.99</strong>
+                                <strong>$45.99</strong>
                             </div>
                             <div class="family-item">
                                 <h4>CHICKEN INASAL</h4>
-                                <strong>$40.00</strong>
+                                <strong>$49.99</strong>
                             </div>
                             <div class="family-item">
                                 <h4>PORK SISIG</h4>
-                                <strong>$42.99</strong>
+                                <strong>$45.99</strong>
                             </div>
                             <div class="family-item">
                                 <h4>PORK BBQ LIEMPO</h4>
-                                <strong>$42.99</strong>
+                                <strong>$49.99</strong>
                             </div>
                             <div class="family-item">
-                                <h4>BEEF KARE KARE</h4>
-                                <strong>$47.99</strong>
+                                <h4>LECHON KAWALI</h4>
+                                <strong>$49.99</strong>
                             </div>
                         </div>
                     </div>
